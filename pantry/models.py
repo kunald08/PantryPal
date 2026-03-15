@@ -173,3 +173,30 @@ class PantryItem(models.Model):
         if not self.expiry_date:
             return False
         return self.expiry_date < timezone.now().date()
+    
+
+class ShoppingItem(models.Model):
+    """
+    An item on the user's shopping list.
+    Can be manually added or auto-generated from low/expired pantry items.
+    """
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='shopping_items'
+    )
+    name = models.CharField(max_length=200)
+    quantity = models.CharField(
+        max_length=100,
+        blank=True,
+        help_text="e.g., '2 liters', '1 dozen', '500g'"
+    )
+    is_purchased = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['is_purchased', '-created_at']
+
+    def __str__(self):
+        status = "✓" if self.is_purchased else "○"
+        return f"{status} {self.name}"
