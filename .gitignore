@@ -1,9 +1,35 @@
-# .gitignore
+# Virtual environment
 venv/
+.venv/
+env/
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+
+# Django
 db.sqlite3
-.env
+db.sqlite3-journal
 media/
+staticfiles/
+
+# Environment variables
+.env
+.env.*
+
+# Logs
 *.log
+
+# Editors
+.vscode/
+.idea/
+
+# OS files
 .DS_Store
+Thumbs.db
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
